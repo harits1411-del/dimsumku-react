@@ -1,0 +1,262 @@
+/* =========================================================
+   Halaman Selamat Datang (desain Figma 1280 x 720)
+   --u = 1 piksel desain. Semua posisi mengikuti desain.
+   ========================================================= */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../../assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2");
+}
+
+.sd {
+  --u: min(1.4px, calc(100vw / 1280), calc(100vh / 720));
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60vw 50vh at 40% 45%, rgba(255, 236, 220, 0.55), rgba(255, 236, 220, 0) 70%),
+    #f9f9ff;
+  overflow: hidden;
+}
+.sd .ikon { width: 100%; height: 100%; }
+
+.sd__panggung {
+  position: relative;
+  width: calc(var(--u) * 1280);
+  height: calc(var(--u) * 720);
+  animation: fadeUp 0.6s ease both;
+}
+
+/* ===== Navbar ===== */
+.sd__header {
+  position: absolute;
+  inset: calc(var(--u) * 52) calc(var(--u) * 42) auto calc(var(--u) * 59);
+  display: flex;
+  align-items: center;
+  height: calc(var(--u) * 42);
+}
+.sd__logo img { width: calc(var(--u) * 106); height: auto; }
+.sd__akun { display: flex; align-items: center; gap: calc(var(--u) * 28); margin-left: auto; }
+.sd__masuk {
+  color: var(--navy);
+  font-size: calc(var(--u) * 15);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sd__masuk:hover { color: var(--oranye-gelap); }
+.sd__daftar {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 83);
+  height: calc(var(--u) * 36);
+  border-radius: 999px;
+  background: var(--oranye);
+  color: var(--putih);
+  font-size: calc(var(--u) * 15);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 14) rgba(240, 122, 26, 0.28);
+  transition: background 0.2s, transform 0.15s;
+}
+.sd__daftar:hover { background: var(--oranye-gelap); transform: translateY(-1px); }
+
+/* ===== Teks kiri ===== */
+.sd__teks { position: absolute; left: calc(var(--u) * 42); top: calc(var(--u) * 168); width: calc(var(--u) * 560); }
+.sd__judul {
+  font-family: "Barlow Condensed", var(--font);
+  font-style: italic;
+  font-weight: 800;
+  font-size: calc(var(--u) * 74);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #15151c;
+}
+.sd__judul span { display: block; color: inherit; }
+.sd__deskripsi {
+  margin-top: calc(var(--u) * 20);
+  width: calc(var(--u) * 430);
+  color: #4d505c;
+  font-size: calc(var(--u) * 17);
+  line-height: 1.55;
+}
+.sd__tombol {
+  display: inline-grid;
+  place-items: center;
+  margin-top: calc(var(--u) * 37);
+  width: calc(var(--u) * 159);
+  height: calc(var(--u) * 51);
+  border-radius: 999px;
+  background: var(--oranye);
+  color: var(--putih);
+  font-size: calc(var(--u) * 17);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 calc(var(--u) * 12) calc(var(--u) * 24) rgba(240, 122, 26, 0.32);
+  transition: background 0.2s, transform 0.15s;
+}
+.sd__tombol:hover { background: var(--oranye-gelap); transform: translateY(-2px); }
+
+/* ===== Pelanggan ===== */
+.sd__pelanggan {
+  position: absolute;
+  left: calc(var(--u) * 41);
+  top: calc(var(--u) * 591);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 16);
+}
+.sd__pelanggan img { width: calc(var(--u) * 142); height: auto; }
+.sd__pelanggan strong { display: block; color: var(--navy); font-size: calc(var(--u) * 17); font-weight: 600; }
+.sd__pelanggan span { color: #6b6e7a; font-size: calc(var(--u) * 15); }
+.sd__pelanggan i { color: #f5a312; font-style: normal; }
+.sd__pelanggan b { color: var(--navy); font-weight: 600; }
+
+/* ===== Wajan ===== */
+/* Di laptop .sd__foto tidak berpengaruh; di HP jadi wadah foto + kartu. */
+.sd__foto { display: contents; }
+.sd__wajan {
+  position: absolute;
+  left: calc(var(--u) * 723);
+  top: calc(var(--u) * 192);
+  width: calc(var(--u) * 420);
+  height: calc(var(--u) * 420);
+  filter: drop-shadow(0 calc(var(--u) * 24) calc(var(--u) * 40) rgba(40, 25, 15, 0.18));
+}
+
+/* ===== Kartu melayang ===== */
+.sd__kartu {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  border-radius: calc(var(--u) * 14);
+  background: var(--putih);
+  border: 1px solid #ffe6d4;
+  box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 32) rgba(60, 35, 15, 0.12);
+  color: var(--navy);
+  text-decoration: none;
+}
+.sd__kartu--siap {
+  left: calc(var(--u) * 434);
+  top: calc(var(--u) * 493);
+  width: calc(var(--u) * 308);
+  height: calc(var(--u) * 69);
+  gap: calc(var(--u) * 13);
+  padding: 0 calc(var(--u) * 15);
+}
+.sd__kartu-ikon {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  padding: calc(var(--u) * 11);
+  border-radius: 50%;
+  background: #fff1e6;
+  border: 1px solid #ffd8bb;
+  color: var(--oranye-gelap);
+  flex-shrink: 0;
+}
+.sd__kartu--siap > div { flex: 1; }
+.sd__kartu strong { display: block; font-size: calc(var(--u) * 15); font-weight: 600; line-height: 1.25; }
+.sd__kartu small { display: block; margin-top: calc(var(--u) * 3); color: #6b6e7a; font-size: calc(var(--u) * 12); }
+.sd__kartu-centang {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  padding: calc(var(--u) * 10);
+  border-radius: 50%;
+  background: var(--oranye);
+  color: var(--putih);
+  flex-shrink: 0;
+}
+
+.sd__kartu--menu {
+  left: calc(var(--u) * 860);
+  top: calc(var(--u) * 537);
+  width: calc(var(--u) * 285);
+  height: calc(var(--u) * 90);
+  gap: calc(var(--u) * 12);
+  padding: 0 calc(var(--u) * 11);
+  transition: transform 0.2s;
+}
+.sd__kartu--menu:hover { transform: translateY(-3px); }
+.sd__kartu--menu img {
+  width: calc(var(--u) * 70);
+  height: calc(var(--u) * 70);
+  object-fit: cover;
+  border-radius: calc(var(--u) * 10);
+  border: 1px solid #ffd8bb;
+}
+.sd__bintang { display: block; margin: calc(var(--u) * 3) 0; color: #f5a312; font-size: calc(var(--u) * 11); letter-spacing: 0.08em; }
+.sd__bintang em { color: #d6d8e2; font-style: normal; }
+.sd__kartu--menu strong { white-space: nowrap; }
+.sd__kartu--menu b { color: var(--navy); font-size: calc(var(--u) * 15); font-weight: 700; }
+
+/* ===== Dekorasi ===== */
+.sd__kotak { position: absolute; width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: calc(var(--u) * 1.5); background: #f39a55; }
+.sd__kotak--1 { left: calc(var(--u) * 1236); top: calc(var(--u) * 262); transform: rotate(8deg); }
+.sd__kotak--2 { left: calc(var(--u) * 1166); top: calc(var(--u) * 648); transform: rotate(8deg); }
+.sd__kotak--3 { left: calc(var(--u) * 619); top: calc(var(--u) * 574); transform: rotate(45deg); }
+
+
+/* ===== HP / layar sempit ===== */
+@media (max-width: 900px) {
+  .sd { --u: 1px; display: block; }
+  .sd__panggung { width: auto; height: auto; padding: 20px 16px 40px; display: flex; flex-direction: column; }
+  .sd__header, .sd__teks, .sd__pelanggan, .sd__wajan, .sd__kartu { position: static; }
+  .sd__header { flex-wrap: wrap; gap: 10px; height: auto; }
+  .sd__logo img { width: 90px; }
+  .sd__teks { width: auto; margin-top: 32px; }
+  .sd__judul { font-size: 48px; }
+  .sd__deskripsi { width: auto; font-size: 15px; }
+  /* Foto + kartu: ukuran kartu dihitung dari lebar foto (cqw), sama seperti desain laptop. */
+  .sd__foto { display: block; position: relative; width: min(340px, 88vw); margin: 32px auto 0; container-type: inline-size; }
+  .sd__foto .sd__wajan { position: static; display: block; width: 100%; height: auto; }
+  .sd__foto .sd__kartu--menu {
+    position: absolute; left: 32.6cqw; top: 82cqw; width: 55.5cqw; height: 21.4cqw;
+    gap: 2.9cqw; padding: 0 2.6cqw; border-radius: 3.3cqw;
+  }
+  .sd__foto .sd__kartu--menu img { width: 16.7cqw; height: 16.7cqw; border-radius: 2.4cqw; }
+  .sd__foto .sd__kartu--menu strong { font-size: 3.6cqw; }
+  .sd__foto .sd__bintang { font-size: 2.6cqw; margin: 0.7cqw 0; }
+  .sd__foto .sd__kartu--menu b { font-size: 3.6cqw; }
+  .sd__foto .sd__kartu--siap { position: static; width: 100%; height: 64px; margin: 44px 0 0; }
+  .sd__pelanggan { order: 10; margin-top: 28px; }
+    }
+.sd__kartu--siap strong, .sd__kartu--siap small { white-space: nowrap; }
+.sd__foto .sd__kartu--siap, .sd__kartu--siap { width: max-content; max-width: none; }
+
+/* ===== Mobile dirapikan ===== */
+@media (max-width: 900px) {
+  .sd__panggung { padding: 18px 20px 36px; }
+  .sd__header { flex-wrap: nowrap; align-items: center; }
+  .sd__teks { margin-top: 28px; text-align: left; }
+  .sd__judul { font-size: clamp(38px, 11vw, 48px); line-height: 1.05; }
+  .sd__deskripsi { margin-top: 14px; font-size: 15px; line-height: 1.6; }
+  .sd__tombol { display: flex; justify-content: center; width: 100%; margin-top: 22px; }
+
+  /* Foto di tengah, kartu menu menempel di bawah tengah foto. */
+  .sd__foto { display: flex; flex-direction: column; align-items: center; width: min(320px, 84vw); margin: 34px auto 0; padding-bottom: 0; }
+  .sd__foto .sd__kartu--menu { order: 2; position: relative; left: auto; top: auto; bottom: auto; transform: none; width: 82%; height: auto; margin-top: -44px; padding: 10px 12px; gap: 12px; border-radius: 14px; }
+  .sd__foto .sd__wajan { order: 1; }
+  .sd__foto .sd__kartu--siap { order: 3; }
+  .sd__foto .sd__kartu--menu img { width: 52px; height: 52px; border-radius: 10px; }
+  .sd__foto .sd__kartu--menu strong { font-size: 14px; }
+  .sd__foto .sd__bintang { font-size: 10px; margin: 2px 0; }
+  .sd__foto .sd__kartu--menu b { font-size: 14px; }
+
+  /* Kartu "Kelezatan…": lebar penuh, teks boleh turun baris. */
+  .sd__foto .sd__kartu--siap, .sd__kartu--siap { width: min(100%, 88vw); max-width: none; height: auto; margin: 18px 0 0; padding: 12px 14px; gap: 12px; }
+  .sd__foto .sd__kartu--siap { width: calc(100vw - 40px); }
+  .sd__kartu--siap strong, .sd__kartu--siap small { white-space: normal; }
+  .sd__kartu--siap strong { font-size: 14px; }
+  .sd__kartu--siap small { font-size: 12px; }
+  .sd__kartu--siap .sd__kartu-ikon { width: 38px; height: 38px; }
+  .sd__kartu--siap .sd__kartu-centang { width: 32px; height: 32px; padding: 8px; }
+
+  .sd__pelanggan { order: 10; margin-top: 26px; justify-content: center; }
+}

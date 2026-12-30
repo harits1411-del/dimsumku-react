@@ -1,0 +1,81 @@
+/* ===== Animasi pembuka Dimi ===== */
+.intro {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: radial-gradient(70% 70% at 50% 50%, #f27a22 0%, #e8590c 55%, #b8420a 100%);
+  color: #fff4e3; font-family: var(--font); clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.7s ease;
+}
+.intro--keluar { clip-path: circle(0% at 50% 50%); }
+
+/* Daun tropis menyapu masuk dari tepi */
+.intro__daun { position: absolute; inset: 0; pointer-events: none; }
+.intro__daun span {
+  position: absolute; width: 60vmin; height: 32vmin; transform-origin: 0 50%;
+  transform: rotate(var(--r)) scale(1.2); opacity: 0;
+  animation: introDaun 1s calc(0.9s + var(--i) * 0.07s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.intro__daun svg { width: 100%; height: 100%; overflow: visible; }
+.intro__daun path { fill: #9e3508; }
+.intro__daun span:nth-child(even) path { fill: #ff9a4a; }
+.intro__daun .intro__tangkai { fill: none; stroke: currentColor; color: #9e3508; }
+
+.intro__tengah { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+
+/* Kukusan muncul berputar, lalu mengecil ke atas saat nama muncul */
+.intro__kukusan {
+  position: absolute; width: min(46vmin, 360px); aspect-ratio: 1;
+  filter: drop-shadow(0 28px 40px rgba(80, 25, 0, 0.45));
+  animation: introKukusan 1s cubic-bezier(0.2, 0.8, 0.2, 1) both, introKukusanNaik 0.8s 1.1s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+.intro__kukusan svg { width: 100%; height: 100%; animation: introPutar 6s linear infinite; }
+.intro__dimsum { opacity: 0; animation: introMuncul 0.35s calc(0.35s + var(--i) * 0.06s) ease forwards; transform-box: fill-box; transform-origin: center; }
+.intro__uap {
+  position: absolute; left: 50%; top: 18%; width: 6%; height: 34%; border-radius: 50%;
+  border-left: 3px solid rgba(255, 255, 255, 0.75); opacity: 0; filter: blur(0.5px);
+  animation: introUap 1.4s ease-out infinite;
+}
+.intro__uap--1 { margin-left: -18%; animation-delay: 0.3s; }
+.intro__uap--2 { margin-left: -2%; animation-delay: 0.55s; }
+.intro__uap--3 { margin-left: 14%; animation-delay: 0.8s; }
+
+/* Nama besar */
+.intro__judul {
+  position: relative; z-index: 2; display: flex; margin: 0; margin-top: 12vmin;
+  font-family: "Barlow Condensed", var(--font); font-size: min(36vmin, 300px); font-style: italic; font-weight: 800;
+  line-height: 0.85; letter-spacing: -0.01em; text-shadow: 0 14px 40px rgba(90, 25, 0, 0.35);
+}
+.intro__judul span { display: inline-block; opacity: 0; transform: translateY(70%) skewY(8deg); animation: introHuruf 0.6s calc(1.35s + var(--i) * 0.08s) cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
+
+/* Pita krem melengkung */
+.intro__pita { position: absolute; left: 0; top: 50%; z-index: 3; width: 100%; height: 34vmin; transform: translateY(-10%); overflow: visible; pointer-events: none; }
+.intro__pita path {
+  fill: none; stroke: #fff4e3; stroke-width: 18; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: introPita 1.1s 1.55s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+.intro__sub {
+  position: absolute; z-index: 4; bottom: 14vh; margin: 0; padding: 8px 18px; border-radius: 999px; background: #fff4e3; color: #b8420a;
+  font-size: clamp(13px, 1.8vmin, 17px); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0; animation: introNaik 0.5s 2s ease forwards;
+}
+
+.intro__lewati {
+  position: absolute; right: 24px; bottom: 22px; z-index: 5; padding: 8px 16px; border: 1.5px solid rgba(255, 244, 227, 0.55);
+  border-radius: 999px; background: transparent; color: #fff4e3; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.intro__lewati:hover { background: rgba(255, 255, 255, 0.15); }
+
+@keyframes introKukusan { from { opacity: 0; transform: scale(0.4) rotate(-90deg); } }
+@keyframes introKukusanNaik { to { transform: translateY(-24vmin) scale(0.5); } }
+@keyframes introPutar { to { transform: rotate(360deg); } }
+@keyframes introMuncul { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes introUap { 0% { opacity: 0; transform: translateY(20%) scaleY(0.6); } 40% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-60%) scaleY(1.1); } }
+@keyframes introDaun { from { opacity: 0; transform: rotate(calc(var(--r) - 30deg)) scale(0.6); } to { opacity: 1; transform: rotate(var(--r)) scale(1.2); } }
+@keyframes introHuruf { to { opacity: 1; transform: none; } }
+@keyframes introPita { to { stroke-dashoffset: 0; } }
+@keyframes introNaik { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 600px) {
+  .intro__judul { font-size: 40vmin; }
+  .intro__sub { bottom: 18vh; }
+}

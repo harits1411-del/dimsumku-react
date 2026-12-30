@@ -1,0 +1,28 @@
+/* ===== Mode HP (presentasi) ===== */
+.mhp {
+  display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #2a2438, #14111c 70%); color: #f1eff6; font-family: var(--font);
+}
+.mhp__atas { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 14px 24px; }
+.mhp__judul { display: flex; flex-direction: column; }
+.mhp__judul b { font-size: 17px; }
+.mhp__judul span { color: #b9b4c9; font-size: 12.5px; }
+.mhp__kontrol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mhp__kontrol button, .mhp__kontrol select {
+  height: 36px; padding: 0 14px; border: 1px solid #3c3650; border-radius: 999px; background: #241f33;
+  color: #f1eff6; font: inherit; font-size: 13px; cursor: pointer;
+}
+.mhp__kontrol button:hover, .mhp__kontrol select:hover { border-color: #f07a1a; }
+.mhp__kontrol .mhp__keluar { border-color: transparent; background: #f07a1a; font-weight: 600; }
+.mhp__panggung { display: grid; flex: 1; place-items: center; width: 100%; }
+.mhp__hp {
+  position: relative; padding: 14px; border-radius: 52px; background: #0b0a10; transform-origin: top left;
+  box-shadow: 0 0 0 2px #3a3546, 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.mhp__layar { overflow: hidden; border-radius: 40px; background: #ffffff; }
+.mhp__status { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; background: #ffffff; color: #12172b; font-size: 13px; }
+.mhp__status i { font-size: 10px; font-style: normal; letter-spacing: 1px; }
+.mhp__hp iframe { display: block; border: none; background: #ffffff; }
+.mhp__poni { position: absolute; top: 7px; left: 50%; width: 96px; height: 24px; border-radius: 20px; background: #0b0a10; transform: translateX(-50%); }
+.mhp__alamat { padding: 6px 0 14px; color: #8f89a3; font-size: 12px; }
+@media (max-width: 700px) { .mhp__atas { flex-direction: column; align-items: flex-start; } }

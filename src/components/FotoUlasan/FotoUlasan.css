@@ -1,0 +1,46 @@
+/* ===== Foto ulasan pembeli ===== */
+.fu__deret { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.fu__mini {
+  position: relative; flex-shrink: 0; width: 76px; height: 76px; padding: 0; overflow: hidden;
+  border: 1px solid #eceaf2; border-radius: 12px; background: #f3f4fa; cursor: zoom-in;
+}
+.fu__deret--kecil .fu__mini { width: 54px; height: 54px; border-radius: 10px; }
+.fu__mini img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+.fu__mini:hover img { transform: scale(1.06); }
+.fu__mini > span { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20, 16, 30, 0.55); color: #fff; font-weight: 700; font-size: 15px; }
+
+.fu__pilih { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fu__mini--pilih { cursor: default; }
+.fu__mini--pilih button {
+  position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0;
+  border: none; border-radius: 50%; background: rgba(20, 16, 30, 0.7); color: #fff; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.fu__tambah {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 76px; height: 76px;
+  border: 1.5px dashed #f0a46b; border-radius: 12px; background: #fff7f0; color: #c2410c; font-size: 11px; font-weight: 600; cursor: pointer; text-align: center;
+}
+.fu__tambah:hover { background: #ffeee2; }
+.fu__tambah input { display: none; }
+.fu__tambah svg { width: 22px; height: 22px; }
+.fu__tambah small { color: #a8a6b0; font-size: 10px; font-weight: 500; }
+
+.fu__layar { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(12, 10, 20, 0.82); animation: fuMuncul 0.15s ease both; }
+.fu__besar { position: relative; margin: 0; max-width: min(860px, 100%); }
+.fu__besar img { display: block; max-width: 100%; max-height: calc(100vh - 120px); margin: 0 auto; border-radius: 14px; object-fit: contain; background: #000; }
+.fu__besar figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 4px 0; color: #f2f1f6; font-size: 13px; }
+.fu__geser, .fu__tutup {
+  position: absolute; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92); color: #1f1b2d; font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.fu__geser { top: calc(50% - 40px); }
+.fu__geser--kiri { left: -14px; }
+.fu__geser--kanan { right: -14px; }
+.fu__tutup { top: -14px; right: -14px; font-size: 24px; }
+@keyframes fuMuncul { from { opacity: 0; } }
+
+@media (max-width: 600px) {
+  .fu__mini, .fu__tambah { width: 64px; height: 64px; }
+  .fu__geser--kiri { left: 6px; }
+  .fu__geser--kanan { right: 6px; }
+  .fu__tutup { top: 6px; right: 6px; }
+}

@@ -1,0 +1,19 @@
+.segera {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+}
+.segera__logo { width: 140px; border-radius: 6px; margin-bottom: 8px; }
+.segera h1 { color: var(--navy); font-size: 32px; font-weight: 800; }
+.segera p { color: var(--teks-pudar); }
+.segera__kembali {
+  margin-top: 12px;
+  color: var(--oranye-gelap);
+  font-weight: 700;
+  text-decoration: none;
+}

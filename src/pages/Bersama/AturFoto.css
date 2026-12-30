@@ -1,0 +1,83 @@
+/* ===== Jendela Atur Foto Profil ===== */
+.pa-jendela:has(.pf) { width: min(760px, 100%); }
+.pf { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 28px; margin-bottom: 20px; }
+.pf h3 { margin: 0 0 10px; color: var(--navy); font-size: 14px; font-weight: 700; }
+.pf h3:not(:first-child) { margin-top: 20px; }
+
+/* Area potong: foto bisa digeser, di luar lingkaran digelapkan. */
+.pf__potong {
+  position: relative; width: 260px; height: 260px; margin: 0 auto; overflow: hidden; border-radius: 16px;
+  background: #1c1a24; cursor: grab; touch-action: none; user-select: none; outline: none;
+}
+.pf__potong:active { cursor: grabbing; }
+.pf__potong:focus-visible { box-shadow: 0 0 0 3px #ffc9a3; }
+.pf__potong img { position: absolute; top: 50%; left: 50%; max-width: none; pointer-events: none; }
+.pf__lingkar {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 200px rgba(14, 12, 20, 0.6);
+}
+.pf__potong--oranye .pf__lingkar { border: 4px solid #f07a1a; }
+.pf__potong--tanpa .pf__lingkar { border: 1px dashed rgba(255, 255, 255, 0.7); }
+.pf__petunjuk { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 14px; color: var(--teks-pudar); font-size: 12.5px; }
+.pf__petunjuk .ikon { width: 15px; height: 15px; }
+
+.pf__zoom { display: flex; align-items: center; gap: 10px; }
+.pf__zoom button {
+  display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: #f1f3fb; color: var(--navy);
+}
+.pf__zoom button:disabled { opacity: 0.4; cursor: not-allowed; }
+.pf__zoom button .ikon { width: 16px; height: 16px; }
+.pf__zoom b { min-width: 44px; color: var(--cokelat); font-size: 13px; text-align: right; }
+.pf__zoom input[type="range"] {
+  flex: 1; height: 6px; border-radius: 999px; appearance: none; cursor: pointer;
+  background: linear-gradient(90deg, #f07a1a var(--isi), #e4e6f0 var(--isi));
+}
+.pf__zoom input[type="range"]::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; border: 3px solid #ffffff; border-radius: 50%; background: #f07a1a;
+  box-shadow: 0 2px 6px rgba(40, 30, 60, 0.3);
+}
+.pf__zoom input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid #ffffff; border-radius: 50%; background: #f07a1a; }
+.pf__ulang { display: block; margin: 12px auto 0; background: none; color: var(--cokelat); font-size: 12.5px; font-weight: 600; text-decoration: underline; }
+.pf__ulang:disabled { color: #a8a6b0; text-decoration: none; cursor: default; }
+
+.pf__mini {
+  display: grid; place-items: center; overflow: hidden; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #f07a1a, #8f3a07); color: #ffffff; font-weight: 700;
+}
+.pf__mini img { width: 100%; height: 100%; object-fit: cover; }
+.pf__mini--oranye { border: 2px solid #f07a1a; }
+
+/* Pilihan bingkai */
+.pf__bingkai { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.pf__bingkai-opsi {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border: 1.5px solid #e4e6f0; border-radius: 999px;
+  background: #ffffff; color: var(--navy); font-size: 13px; font-weight: 600; transition: border-color 0.2s, background 0.2s;
+}
+.pf__bingkai-opsi:hover { border-color: #f9b98a; }
+.pf__bingkai-opsi--aktif { border-color: #f07a1a; background: #fff3ea; color: #8f3a07; }
+.pf__bingkai-opsi .pf__mini { font-size: 12px; }
+
+/* Ukuran file */
+.pf__ukuran { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 14px 16px; border-radius: 14px; background: #f6f6fb; font-size: 13px; }
+.pf__ukuran div { display: flex; justify-content: space-between; gap: 12px; min-width: 0; }
+.pf__ukuran dt { flex-shrink: 0; white-space: nowrap; }
+.pf__ukuran dt { color: var(--teks-pudar); }
+.pf__ukuran dd { min-width: 0; overflow: hidden; margin: 0; color: var(--navy); font-weight: 600; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.pf__ukuran .pf__hijau { color: #15803d; }
+.pf__peringatan { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: #b45309; font-size: 12.5px; }
+.pf__peringatan .ikon { width: 15px; height: 15px; flex-shrink: 0; }
+.pf__aksi { margin-top: 0; padding-top: 16px; border-top: 1px solid #efe9ee; }
+
+/* Foto profil bisa diklik untuk diatur ulang */
+.pa .pa__foto-klik { position: relative; flex-shrink: 0; padding: 0; border-radius: 50%; background: none; }
+.pa .pa__foto-pensil {
+  position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 2px solid #ffffff; border-radius: 50%; background: #f07a1a; color: #ffffff;
+}
+.pa .pa__foto-pensil .ikon { width: 14px; height: 14px; }
+.pa .pa__foto-klik:hover .pa__avatar { filter: brightness(0.92); }
+
+@media (max-width: 720px) {
+  .pf { grid-template-columns: 1fr; }
+}

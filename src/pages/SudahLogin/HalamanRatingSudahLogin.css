@@ -1,0 +1,4 @@
+/* ===== HalamanRating — gaya khusus SUDAH LOGIN =====
+   Tulis di sini gaya yang HANYA berlaku untuk versi sudah login.
+   Gaya yang sama untuk kedua versi (tombol, kartu, warna) tetap di folder Bersama/HalamanRating.css.
+   File ini dimuat setelah Bersama/HalamanRating.css, jadi aturan di sini menimpa aturan di sana. */

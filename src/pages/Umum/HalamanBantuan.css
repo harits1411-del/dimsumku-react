@@ -1,0 +1,42 @@
+/* ===== Pusat Bantuan (belum login) =====
+   Memakai gaya BantuanAkun (.pa .bt__*) dan menambah bagian khusus tamu. Ukuran memakai --u dari .beranda. */
+
+.bnt .bnt__remah { display: flex; align-items: center; gap: calc(var(--u) * 8); margin-bottom: calc(var(--u) * 16); color: var(--navy); font-size: calc(var(--u) * 13); }
+.bnt .bnt__remah a { display: inline-flex; align-items: center; gap: calc(var(--u) * 5); color: var(--navy); text-decoration: none; }
+.bnt .bnt__remah a:hover { color: var(--cokelat); }
+.bnt .bnt__remah b { color: var(--oranye); font-weight: 600; }
+.bnt .bnt__remah .ikon { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+
+/* ----- Kartu bawah (2 kolom) ----- */
+.bnt .bnt__dua { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 20); align-items: stretch; }
+.bnt .bnt__kartu { padding: calc(var(--u) * 22) calc(var(--u) * 24); scroll-margin-top: calc(var(--u) * 110); }
+.bnt .bnt__kepala { display: flex; gap: calc(var(--u) * 12); margin-bottom: calc(var(--u) * 16); }
+.bnt .bnt__kepala h2 { color: var(--navy); font-size: calc(var(--u) * 18); font-weight: 600; }
+.bnt .bnt__kepala p { margin-top: calc(var(--u) * 2); color: var(--teks-pudar); font-size: calc(var(--u) * 12.5); line-height: 1.5; }
+
+/* Cara pesan */
+.bnt .bnt__langkah { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 12); list-style: none; margin: 0; padding: 0; }
+.bnt .bnt__langkah li { position: relative; padding: calc(var(--u) * 14); border-radius: calc(var(--u) * 12); background: #f8f9fd; }
+.bnt .bnt__langkah b { display: block; margin-top: calc(var(--u) * 10); color: var(--navy); font-size: calc(var(--u) * 14); font-weight: 600; }
+.bnt .bnt__langkah p { margin-top: calc(var(--u) * 4); color: var(--teks); font-size: calc(var(--u) * 12); line-height: 1.5; }
+.bnt .bnt__no { position: absolute; top: calc(var(--u) * 12); right: calc(var(--u) * 14); color: #f3c7a6; font-size: calc(var(--u) * 26); font-weight: 700; line-height: 1; }
+
+/* Ajakan akun */
+.bnt .bnt__ajak {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: calc(var(--u) * 24); border-radius: calc(var(--u) * 16); color: #fff;
+  background: linear-gradient(130deg, #f26d1d 0%, #f7883a 60%, #fb9a50 100%); box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 26) rgba(242, 109, 29, 0.2);
+}
+.bnt .bnt__ajak h2 { font-size: calc(var(--u) * 20); font-weight: 700; }
+.bnt .bnt__ajak ul { display: flex; flex-direction: column; gap: calc(var(--u) * 10); margin: calc(var(--u) * 14) 0 calc(var(--u) * 20); padding: 0; list-style: none; font-size: calc(var(--u) * 13.5); }
+.bnt .bnt__ajak li { display: flex; align-items: center; gap: calc(var(--u) * 8); }
+.bnt .bnt__ajak li .ikon { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
+.bnt .bnt__ajak div { display: flex; gap: calc(var(--u) * 10); }
+.bnt .bnt__ajak a { padding: calc(var(--u) * 10) calc(var(--u) * 20); border-radius: 999px; font-size: calc(var(--u) * 14); font-weight: 600; text-decoration: none; }
+.bnt .bnt__ajak-utama { background: #fff; color: var(--cokelat); }
+.bnt .bnt__ajak-dua { border: 1.5px solid rgba(255, 255, 255, 0.8); color: #fff; }
+
+@media (max-width: 900px) {
+  .bnt .bnt__dua { grid-template-columns: 1fr; }
+  .bnt .bnt__kartu { padding: 18px 16px; }
+}

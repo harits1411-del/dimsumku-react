@@ -1,0 +1,124 @@
+/* ===== Simulasi persetujuan e-wallet — ukuran px tetap, tampil seperti layar aplikasi ===== */
+.pe-latar {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
+  background: rgba(18, 16, 28, 0.6); animation: peMuncul 0.2s ease both;
+}
+.pe {
+  position: relative; display: flex; flex-direction: column; width: min(380px, 100%); min-height: min(440px, calc(100dvh - 24px)); max-height: calc(100dvh - 24px);
+  overflow: hidden; border-radius: 28px; background: #ffffff; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #12172b; animation: peNaik 0.28s ease both;
+}
+.pe__simulasi {
+  padding: 6px 12px; background: #fff4e5; color: #8f3a07; font-size: 11.5px; font-weight: 600; text-align: center;
+}
+
+.pe__kepala {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px;
+  background: var(--pe-warna); color: #ffffff;
+}
+.pe__tutup, .pe__kembali {
+  width: 34px; height: 34px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.18);
+  color: #ffffff; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.pe__tutup:hover, .pe__kembali:hover { background: rgba(255, 255, 255, 0.3); }
+.pe__ruang { width: 34px; }
+
+.pe__logo {
+  display: inline-grid; place-items: center; height: 34px; min-width: 34px; padding: 4px 10px;
+  border-radius: 10px; background: #ffffff;
+}
+.pe__logo img { height: 22px; width: auto; object-fit: contain; }
+.pe__logo--teks { color: #ffffff; font-size: 14px; font-weight: 800; }
+.pe__logo--besar { height: 64px; padding: 10px 18px; border-radius: 18px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
+.pe__logo--besar img { height: 40px; }
+.pe__logo--teks.pe__logo--besar { font-size: 22px; }
+
+.pe__isi { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; padding: 18px 22px 18px; }
+.pe__isi--pin { align-items: center; text-align: center; }
+.pe__judul { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+.pe__teks { margin: 6px 0 0; color: #4f4d55; font-size: 13.5px; line-height: 1.5; }
+.pe__teks b { color: #12172b; }
+
+.pe__sambung { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+.pe__sambung i { width: 48px; border-top: 2px dashed #c9ccd8; }
+.pe__sambung .pe__logo { border: 1px solid #e4e6f0; }
+.pe__toko {
+  display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #e4e6f0; border-radius: 14px; background: #ffffff;
+}
+.pe__toko img { width: 40px; height: auto; }
+
+.pe__izin { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.pe__izin li {
+  position: relative; padding: 10px 12px 10px 34px; border-radius: 12px; background: #f6f7fc;
+  color: #4f4d55; font-size: 13px; line-height: 1.45;
+}
+.pe__izin li::before {
+  content: "✓"; position: absolute; left: 12px; top: 10px; color: var(--pe-warna); font-weight: 800;
+}
+.pe__izin b { color: #12172b; }
+
+.pe__aksi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 18px; }
+.pe__tolak, .pe__setuju {
+  height: 46px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.pe__tolak { border: 1.5px solid #e4e6f0; background: #ffffff; color: #12172b; }
+.pe__tolak:hover { background: #f6f7fc; }
+.pe__setuju { border: none; background: var(--pe-warna); color: #ffffff; }
+.pe__setuju:hover { filter: brightness(0.95); }
+.pe__setuju--lebar { width: 100%; margin-top: 24px; }
+
+.pe__titik { display: flex; gap: 14px; margin: 26px 0 28px; }
+.pe__titik span { width: 14px; height: 14px; border: 2px solid #c9ccd8; border-radius: 50%; transition: background 0.15s, border-color 0.15s; }
+.pe__titik span.isi { border-color: var(--pe-warna); background: var(--pe-warna); }
+
+.pe__papan { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px 26px; }
+.pe__papan button {
+  width: 72px; height: 56px; border: none; border-radius: 16px; background: #f6f7fc;
+  color: #12172b; font: inherit; font-size: 22px; font-weight: 600; cursor: pointer;
+}
+.pe__papan button:hover { background: #eceef7; }
+.pe__papan button:active { background: #e1e4f0; }
+
+.pe__tengah {
+  display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 30px 26px; text-align: center;
+}
+.pe__tengah .pe__logo--besar { margin-bottom: 22px; }
+.pe__putar {
+  width: 34px; height: 34px; margin-bottom: 16px; border: 3px solid #e4e6f0; border-top-color: var(--pe-warna);
+  border-radius: 50%; animation: pePutar 0.8s linear infinite;
+}
+.pe__centang {
+  display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 18px; border-radius: 50%;
+  background: #dcfce7; color: #16a34a; font-size: 36px; font-weight: 800;
+}
+
+.pe-latar { padding: 12px; }
+/* Layar pendek / browser di-zoom: semua dirapatkan supaya muat tanpa terpotong. */
+@media (max-height: 820px) {
+  .pe { border-radius: 22px; }
+  .pe__simulasi { padding: 4px 10px; font-size: 11px; }
+  .pe__kepala { padding: 10px 16px; }
+  .pe__isi { padding: 14px 18px 14px; }
+  .pe__sambung { margin-bottom: 10px; }
+  .pe__toko { width: 44px; height: 44px; }
+  .pe__toko img { width: 34px; }
+  .pe__judul { font-size: 17px; }
+  .pe__teks { font-size: 13px; }
+  .pe__izin { gap: 7px; margin-top: 12px; }
+  .pe__izin li { padding: 8px 10px 8px 30px; font-size: 12.5px; }
+  .pe__izin li::before { left: 10px; top: 8px; }
+  .pe__aksi { padding-top: 14px; }
+  .pe__tolak, .pe__setuju { height: 42px; font-size: 14px; }
+  .pe__titik { margin: 16px 0 18px; }
+  .pe__papan { grid-template-columns: repeat(3, 64px); gap: 8px 22px; }
+  .pe__papan button { width: 64px; height: 46px; font-size: 20px; }
+  .pe__tengah { padding: 22px 20px; }
+}
+@keyframes peMuncul { from { opacity: 0; } }
+@keyframes peNaik { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes pePutar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pe-latar, .pe { animation: none; }
+  .pe__putar { animation-duration: 2.4s; }
+}

@@ -1,0 +1,47 @@
+/* ===== Pelengkap bahasa & tema ===== */
+
+/* Sembunyikan bilah & tooltip bawaan Google Terjemahan (bahasa diatur dari halaman Pengaturan). */
+body > .skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; position: static !important; }
+.goog-text-highlight,
+font[style*="background-color"] { background: none !important; box-shadow: none !important; }
+
+/* ----- Penyesuaian kecil Mode Gelap yang tidak bisa dibuat otomatis ----- */
+html[data-tema="gelap"] { background: var(--latar); }
+
+/* Peta: ubin sedikit diredupkan supaya tidak menyilaukan. */
+html[data-tema="gelap"] .leaflet-tile-pane { filter: brightness(0.82) contrast(1.05); }
+html[data-tema="gelap"] .leaflet-control-zoom a,
+html[data-tema="gelap"] .leaflet-control-attribution { background: #1d1a26; color: #d6dae9; }
+
+/* Foto produk tetap cerah tapi tidak terlalu silau. */
+html[data-tema="gelap"] img:not([src$=".svg"]) { filter: brightness(0.94); }
+
+/* Isian formulir bawaan browser. */
+html[data-tema="gelap"] input::placeholder,
+html[data-tema="gelap"] textarea::placeholder { color: #8d8a99; }
+html[data-tema="gelap"] option,
+html[data-tema="gelap"] optgroup { background: #1d1a26; color: #e6e4ee; }
+
+/* Transisi halus saat mengganti tema. */
+html.ganti-tema *, html.ganti-tema *::before, html.ganti-tema *::after { transition: background-color 0.3s, color 0.3s, border-color 0.3s !important; }
+
+/* ----- Kata asing dicetak miring (revisi guru) -----
+   Memakai <i class="asing">; gaya lain yang memakai <i> sebagai titik/ikon tidak boleh ikut. */
+i.asing {
+  all: unset !important;
+  font-style: italic !important;
+}
+
+/* Keterangan mata uang di bawah pilihan bahasa (Pengaturan) */
+.catatan-uang { display: block; margin-top: 6px; color: #6e6b73; font-size: 12px; font-weight: 500; line-height: 1.4; }
+.catatan-uang b { color: #c2410c; font-weight: 700; }
+html[data-tema="gelap"] .catatan-uang { color: #a9a6b3; }
+html[data-tema="gelap"] .catatan-uang b { color: #f7a35c; }

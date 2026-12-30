@@ -1,0 +1,25 @@
+/* ===== Tombol tampil/sembunyikan menu akun (desktop saja) ===== */
+.laci-akun__tombol { display: none; }
+
+@media (min-width: 901px) {
+  .laci-akun__tombol {
+    display: inline-flex; align-items: center; gap: calc(var(--u) * 8);
+    margin-bottom: calc(var(--u) * 18); padding: calc(var(--u) * 9) calc(var(--u) * 16);
+    border: 1px solid #e6e3ee; border-radius: 999px; background: #fff;
+    color: var(--navy); font-size: calc(var(--u) * 13.5); font-weight: 600;
+    box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 12) rgba(40, 30, 60, 0.06); cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .laci-akun__tombol:hover,
+  .laci-akun__tombol[aria-expanded="true"] { border-color: var(--oranye); color: var(--cokelat); }
+  .laci-akun__tombol svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+
+  /* Tertutup: sidebar hilang, isi halaman lebar penuh. */
+  body .pa .pa__isi { grid-template-columns: minmax(0, 1fr); }
+  body .pa .pa__kiri { display: none; }
+
+  /* Terbuka: sidebar kembali di kolom kiri seperti biasa. */
+  body.menu-akun-buka .pa .pa__isi { grid-template-columns: calc(var(--u) * 330) minmax(0, 1fr); }
+  body.menu-akun-buka .pa .pa__kiri { display: flex; animation: menu-akun-geser 0.25s ease; }
+  @keyframes menu-akun-geser { from { opacity: 0; transform: translateX(calc(var(--u) * -16)); } to { opacity: 1; transform: none; } }
+}

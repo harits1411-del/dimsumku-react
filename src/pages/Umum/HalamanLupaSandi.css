@@ -1,0 +1,37 @@
+/* Halaman Lupa Kata Sandi — memakai tata letak Halaman Masuk (HalamanMasuk.css).
+   File ini hanya berisi bagian yang khusus ada di halaman lupa sandi. */
+.lupa .lupa__kepala { display: flex; align-items: center; gap: calc(var(--u) * 18); margin-bottom: calc(var(--u) * 30); }
+.lupa .lupa__ikon-besar {
+  display: grid; place-items: center; flex-shrink: 0; width: calc(var(--u) * 58); height: calc(var(--u) * 58);
+  border-radius: calc(var(--u) * 16); background: #fff3ea; color: #e8601c;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgba(240, 122, 26, 0.12);
+}
+.lupa .lupa__ikon-besar .ikon { width: calc(var(--u) * 28); height: calc(var(--u) * 28); }
+.lupa .lupa__judul { color: var(--navy); font-size: calc(var(--u) * 32); font-weight: 700; letter-spacing: -0.01em; }
+.lupa .lupa__sub { margin-top: calc(var(--u) * 4); color: var(--teks); font-size: calc(var(--u) * 16); line-height: 1.5; }
+.lupa .lupa__metode {
+  display: flex; align-items: center; gap: calc(var(--u) * 16);
+  padding: calc(var(--u) * 16) calc(var(--u) * 18); border-radius: calc(var(--u) * 16);
+  background: #fff7ee; border: 1px solid #ffe2c8;
+}
+.lupa .lupa__metode-ikon { display: grid; place-items: center; flex-shrink: 0; width: calc(var(--u) * 44); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 12); background: var(--putih); color: #c4561a; }
+.lupa .lupa__metode-ikon .ikon { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.lupa .lupa__metode strong { display: flex; align-items: center; gap: calc(var(--u) * 10); color: var(--navy); font-size: calc(var(--u) * 16); font-weight: 600; }
+.lupa .lupa__metode em { padding: calc(var(--u) * 2) calc(var(--u) * 10); border-radius: 999px; background: #ffe7d3; color: #c4561a; font-size: calc(var(--u) * 13); font-style: normal; font-weight: 500; }
+.lupa .lupa__metode small { display: block; margin-top: calc(var(--u) * 3); color: var(--teks); font-size: calc(var(--u) * 14); }
+.lupa .lupa__bantu { margin-top: calc(var(--u) * 10); color: var(--teks); font-size: calc(var(--u) * 14); }
+.lupa .masuk__tombol:disabled { opacity: 0.7; cursor: wait; }
+
+@media (max-width: 900px) {
+  .lupa .lupa__kepala { gap: 14px; margin-bottom: 18px; }
+  .lupa .lupa__ikon-besar { width: 46px; height: 46px; border-radius: 14px; }
+  .lupa .lupa__ikon-besar .ikon { width: 22px; height: 22px; }
+  .lupa .lupa__judul { font-size: 24px; }
+  .lupa .lupa__sub { font-size: 14px; }
+  .lupa .lupa__metode { padding: 12px 14px; gap: 12px; }
+  .lupa .lupa__metode-ikon { width: 38px; height: 38px; }
+  .lupa .lupa__metode-ikon .ikon { width: 18px; height: 18px; }
+  .lupa .lupa__metode strong { font-size: 14px; }
+  .lupa .lupa__metode em { font-size: 12px; }
+  .lupa .lupa__metode small, .lupa .lupa__bantu { font-size: 13px; }
+}

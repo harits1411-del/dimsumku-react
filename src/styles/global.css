@@ -1,0 +1,61 @@
+/* ===== Warna & font yang dipakai semua halaman Dimi ===== */
+:root {
+  --oranye: #f07a1a;
+  --oranye-gelap: #e56f0e;
+  --oranye-muda: #ffe3d0;
+  --cokelat: #8f3a07;
+  --navy: #12172b;
+  --teks: #4f4d55;
+  --teks-pudar: #6e6b73;
+  --putih: #ffffff;
+  --latar: #faf9ff;
+  --biru-muda: #e7eeff;
+  --merah-muda: #ffe1dc;
+  --merah: #b3141b;
+  --garis: #efe9ee;
+  --bayangan: 0 10px 30px rgba(40, 30, 60, 0.07);
+
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--teks);
+  background: var(--latar);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

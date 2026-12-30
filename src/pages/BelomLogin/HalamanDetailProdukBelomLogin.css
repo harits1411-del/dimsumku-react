@@ -1,0 +1,4 @@
+/* ===== HalamanDetailProduk — gaya khusus BELOM LOGIN (tamu) =====
+   Tulis di sini gaya yang HANYA berlaku untuk versi belom login (tamu).
+   Gaya yang sama untuk kedua versi (tombol, kartu, warna) tetap di folder Bersama/HalamanDetailProduk.css.
+   File ini dimuat setelah Bersama/HalamanDetailProduk.css, jadi aturan di sini menimpa aturan di sana. */

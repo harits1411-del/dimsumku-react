@@ -1,0 +1,158 @@
+/* Pindah tab Masuk ↔ Daftar.
+   1) Animasi fadeUp (naik 14px) tidak diputar ulang saat datang dari tab.
+   2) Di laptop, kartu, panel kanan, dan tab dibuat berukuran & berposisi sama persis di kedua halaman.
+   3) Tombol tab oranye meluncur, formulir bergeser searah tab, isi panel oranye berganti bertahap. */
+
+.dari-tab .masuk__wadah,
+.dari-tab .daftar__wadah { animation: none; }
+
+.masuk__kanan,
+.daftar__kanan { view-transition-name: form-kanan; }
+
+/* Nama elemen yang ikut dianimasikan saat pindah tab. */
+.masuk__tab, .daftar__tab { view-transition-name: tab-bar; }
+.masuk__tab-item--aktif, .daftar__tab-item--aktif { view-transition-name: tab-aktif; }
+.masuk__tag, .daftar__tag-satu { view-transition-name: kiri-tag; }
+.masuk__foto, .daftar__foto { view-transition-name: kiri-foto; }
+.masuk__judul-kiri, .daftar__judul-kiri { view-transition-name: kiri-judul; }
+.masuk__keuntungan, .daftar__keuntungan { view-transition-name: kiri-daftar; }
+
+@supports (view-transition-name: none) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+
+  /* Tombol tab oranye meluncur ke tab yang dipilih. */
+  ::view-transition-group(tab-aktif) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 0.9, 0.3, 1); }
+  ::view-transition-old(tab-aktif), ::view-transition-new(tab-aktif) { animation-duration: 0.38s; height: 100%; }
+
+  ::view-transition-group(tab-bar) { animation: none; }
+  ::view-transition-old(tab-bar), ::view-transition-new(tab-bar) { animation-duration: 0.2s; }
+
+  /* Isi bergeser searah tombol tab: ke Daftar = geser ke kanan, ke Masuk = geser ke kiri. */
+  ::view-transition-group(form-kanan) { animation: none; }
+  ::view-transition-old(form-kanan) { animation: 0.22s ease-in both tabKeluarKanan; }
+  ::view-transition-new(form-kanan) { animation: 0.36s cubic-bezier(0.22, 0.9, 0.3, 1) 0.06s both tabMasukKiri; }
+  html:has(main.masuk)::view-transition-old(form-kanan) { animation-name: tabKeluarKiri; }
+  html:has(main.masuk)::view-transition-new(form-kanan) { animation-name: tabMasukKanan; }
+
+  /* Panel oranye: foto bersilang pudar dengan sedikit zoom, teks naik bergantian. */
+  ::view-transition-group(kiri-tag), ::view-transition-group(kiri-foto),
+  ::view-transition-group(kiri-judul), ::view-transition-group(kiri-daftar) { animation: none; }
+  ::view-transition-old(kiri-foto) { animation: 0.35s ease both tabPudarKeluar; }
+  ::view-transition-new(kiri-foto) { animation: 0.45s ease both fotoMasuk; }
+  /* Teks panel oranye ikut bergeser ke arah yang sama, bergantian. */
+  ::view-transition-old(kiri-tag), ::view-transition-old(kiri-judul), ::view-transition-old(kiri-daftar) { animation: 0.2s ease-in both tabKeluarKanan; }
+  ::view-transition-new(kiri-tag) { animation: 0.34s cubic-bezier(0.22, 0.9, 0.3, 1) 0.06s both tabMasukKiri; }
+  ::view-transition-new(kiri-judul) { animation: 0.34s cubic-bezier(0.22, 0.9, 0.3, 1) 0.12s both tabMasukKiri; }
+  ::view-transition-new(kiri-daftar) { animation: 0.36s cubic-bezier(0.22, 0.9, 0.3, 1) 0.18s both tabMasukKiri; }
+  html:has(main.masuk)::view-transition-old(kiri-tag), html:has(main.masuk)::view-transition-old(kiri-judul),
+  html:has(main.masuk)::view-transition-old(kiri-daftar) { animation-name: tabKeluarKiri; }
+  html:has(main.masuk)::view-transition-new(kiri-tag), html:has(main.masuk)::view-transition-new(kiri-judul),
+  html:has(main.masuk)::view-transition-new(kiri-daftar) { animation-name: tabMasukKanan; }
+}
+@keyframes tabPudarKeluar { to { opacity: 0; } }
+@keyframes tabPudarMasuk { from { opacity: 0; } }
+@keyframes tabKeluarKiri { to { opacity: 0; transform: translateX(-28px); } }
+@keyframes tabKeluarKanan { to { opacity: 0; transform: translateX(28px); } }
+@keyframes tabMasukKanan { from { opacity: 0; transform: translateX(36px); } }
+@keyframes tabMasukKiri { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes fotoMasuk { from { opacity: 0; transform: scale(1.06); } }
+@keyframes teksKeluar { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes teksMasuk { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (min-width: 901px) {
+  main.masuk .masuk__wadah,
+  main.daftar .daftar__wadah {
+    justify-content: flex-start;
+    padding-top: calc(var(--u) * 24);
+  }
+
+  main.masuk .masuk__header,
+  main.daftar .daftar__header { margin-bottom: calc(var(--u) * 30); }
+
+  main.masuk .masuk__kartu,
+  main.daftar .daftar__kartu { height: calc(var(--u) * 870); }
+
+  main.masuk .masuk__kanan,
+  main.daftar .daftar__kanan {
+    justify-content: flex-start;
+    padding: calc(var(--u) * 48) calc(var(--u) * 72) calc(var(--u) * 36);
+  }
+
+  /* Tab Daftar disamakan persis dengan tab Masuk */
+  main.daftar .daftar__tab {
+    width: 100%;
+    padding: calc(var(--u) * 5);
+    background: var(--lavender, #eef1fb);
+    border: 0;
+  }
+  main.daftar .daftar__tab-item {
+    height: calc(var(--u) * 48);
+    color: var(--navy);
+    font-size: calc(var(--u) * 18);
+    font-weight: 500;
+  }
+  main.daftar .daftar__tab-item:hover { color: var(--oranye-gelap); }
+  main.daftar .daftar__tab-item--aktif,
+  main.daftar .daftar__tab-item--aktif:hover {
+    background: var(--oranye);
+    color: var(--putih);
+    font-weight: 500;
+  }
+  /* Tombol kembali Daftar disamakan dengan Masuk */
+  main.daftar .daftar__kembali {
+    gap: calc(var(--u) * 12);
+    padding: 0 calc(var(--u) * 24);
+    border-radius: 999px;
+    color: var(--navy);
+    font-size: calc(var(--u) * 18);
+    font-weight: 600;
+  }
+  main.daftar .daftar__kembali .ikon { color: var(--cokelat); }
+}
+
+/* ===== Panel kiri Masuk & Daftar dibuat identik (desktop) ===== */
+@media (min-width: 901px) {
+  main.masuk .masuk__kiri, main.daftar .daftar__kiri { padding: calc(var(--u) * 44) calc(var(--u) * 52) 0; }
+  main.masuk .masuk__tag, main.daftar .daftar__tag-satu {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: calc(var(--u) * 10);
+    height: calc(var(--u) * 38); margin: 0 0 calc(var(--u) * 24); padding: 0 calc(var(--u) * 18); border-radius: 999px;
+    background: #ffd9c2; color: #2a1408; font-size: calc(var(--u) * 15); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase;
+  }
+  main.masuk .masuk__tag .ikon, main.daftar .daftar__tag-satu .ikon { width: calc(var(--u) * 17); height: calc(var(--u) * 17); color: #8f3a07; }
+  main.masuk .masuk__foto, main.daftar .daftar__foto { height: calc(var(--u) * 300); border-radius: calc(var(--u) * 16); }
+  main.masuk .masuk__judul-kiri, main.daftar .daftar__judul-kiri { margin: calc(var(--u) * 30) 0 calc(var(--u) * 24); font-size: calc(var(--u) * 30); font-weight: 600; line-height: 1.3; }
+  main.masuk .masuk__keuntungan, main.daftar .daftar__keuntungan { gap: calc(var(--u) * 20); margin-bottom: calc(var(--u) * 32); }
+  main.masuk .masuk__keuntungan li, main.daftar .daftar__keuntungan li { align-items: center; gap: calc(var(--u) * 18); }
+  main.masuk .masuk__bulat, main.daftar .daftar__ikon-kotak { width: calc(var(--u) * 42); height: calc(var(--u) * 42); border-radius: 50%; background: #fff; color: #8f3a07; }
+  main.masuk .masuk__keuntungan h3, main.daftar .daftar__keuntungan h3 { margin: 0; color: #fff; font-size: calc(var(--u) * 18); font-weight: 600; }
+  main.masuk .masuk__bawah-kiri, main.daftar .daftar__statistik {
+    display: flex; align-items: center; justify-content: center; margin: auto calc(var(--u) * -52) 0;
+    height: calc(var(--u) * 76); padding: 0 calc(var(--u) * 52); border: 0; border-radius: 0;
+    background: rgba(255, 240, 230, 0.72); color: #2a1408; font-size: calc(var(--u) * 15); font-weight: 600;
+  }
+  main.daftar .daftar__statistik span { display: inline; color: inherit; }
+  /* Pemisah & tombol Google sama di kedua halaman */
+  main.masuk .masuk__pemisah, main.daftar .daftar__pemisah {
+    display: flex; align-items: center; gap: calc(var(--u) * 18); margin-top: calc(var(--u) * 22);
+    color: var(--teks-pudar); font-size: calc(var(--u) * 14); font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap;
+  }
+  main.masuk .masuk__google, main.daftar .daftar__google {
+    display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 12); width: 100%;
+    height: calc(var(--u) * 52); margin-top: calc(var(--u) * 14); border: 1px solid #e6e6ef; border-radius: calc(var(--u) * 14);
+    background: #fff; box-shadow: none; color: var(--navy); font-size: calc(var(--u) * 16); font-weight: 500;
+  }
+  main.masuk .masuk__google:hover, main.daftar .daftar__google:hover { background: #faf9fc; }
+}
+@media (min-width: 901px) {
+  /* Form Daftar dirapatkan sedikit supaya muat di kartu yang sama tingginya dengan Masuk (tanpa terpotong). */
+  main.daftar .daftar__kanan { padding-top: calc(var(--u) * 34); padding-bottom: calc(var(--u) * 20); }
+  main.daftar .daftar__tab { margin-bottom: calc(var(--u) * 20); }
+  main.daftar .daftar__judul { margin-bottom: calc(var(--u) * 14); }
+  main.daftar .daftar__masuk { margin-top: calc(var(--u) * 14); }
+  main.daftar .daftar__pemisah { margin-top: calc(var(--u) * 16); }
+}

@@ -1,0 +1,82 @@
+/* ===== Jendela pilih akun Google (mode demo) ===== */
+.demo-latar {
+  --putih: #fff;
+  --garis-krem: #f6e2cc;
+  --abu-biru: #eef1fb;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(18, 23, 43, 0.45);
+  animation: fadeUp 0.2s ease both;
+}
+.demo-kotak {
+  width: min(400px, 100%);
+  padding: 28px 24px 20px;
+  border-radius: 20px;
+  background: var(--putih);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  font-size: 15px;
+}
+.demo-kepala { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.demo-kepala .ikon { width: 26px; height: 26px; }
+.demo-pita {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--oranye-muda);
+  color: var(--cokelat);
+  font-size: 12px;
+  font-weight: 700;
+}
+.demo-kotak h2 { margin-top: 14px; color: var(--navy); font-size: 22px; font-weight: 600; }
+.demo-sub { margin: 4px 0 18px; color: var(--teks); }
+.demo-sub b { color: var(--oranye-gelap); }
+.demo-daftar { list-style: none; text-align: left; border-top: 1px solid var(--garis); }
+.demo-daftar button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 8px;
+  background: none;
+  border-bottom: 1px solid var(--garis);
+  text-align: left;
+}
+.demo-daftar button:hover { background: var(--latar); }
+.demo-daftar strong { display: block; color: var(--navy); font-size: 15px; font-weight: 600; }
+.demo-daftar small { color: var(--teks-pudar); font-size: 13px; }
+.demo-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--putih);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.demo-avatar--abu { background: var(--abu-biru); color: var(--teks); }
+.demo-avatar .ikon { width: 18px; height: 18px; }
+.demo-form { display: flex; flex-direction: column; gap: 10px; }
+.demo-form input {
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--garis-krem);
+  border-radius: 10px;
+  font: inherit;
+  outline-color: var(--oranye);
+}
+.demo-form button {
+  height: 46px;
+  border-radius: 999px;
+  background: var(--oranye);
+  color: var(--putih);
+  font-weight: 700;
+}
+.demo-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+.demo-catatan { margin-top: 16px; color: var(--teks-pudar); font-size: 12px; }
+.demo-batal { margin-top: 10px; background: none; color: var(--teks); font-weight: 600; }
+.demo-batal:hover { color: var(--navy); }

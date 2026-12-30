@@ -1,0 +1,8 @@
+Taruh file logo resmi metode pembayaran di folder ini.
+Nama file = id metode (huruf kecil), format png / svg / webp / jpg:
+
+  gopay.png   ovo.png   dana.png   qris.png
+  bca.png     mandiri.png   bni.png   bri.png   bsi.png   cimbniaga.png   bankjago.png
+
+Ambil logo dari halaman "media kit / brand asset" resmi masing-masing perusahaan.
+Metode yang belum punya file tetap tampil sebagai kotak warna + nama.

@@ -1,0 +1,69 @@
+/* ===== Satu bentuk untuk semua tab kategori di web =====
+   Mengikuti tab "Semua Pesanan · Sedang Diproses · Selesai (0)" di halaman Pesanan Saya:
+   wadah putih membulat berisi tombol pil, yang aktif berwarna oranye, jumlah ditulis "(n)".
+   Awalan "html:root body" dipakai supaya aturan ini mengalahkan gaya lama tiap halaman & tema gelap. */
+
+html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: calc(var(--u, 1px) * 4);
+  width: fit-content; max-width: 100%; padding: calc(var(--u, 1px) * 4);
+  overflow-x: auto; scrollbar-width: none; border: 0; border-radius: 999px;
+  background: var(--putih, #fff); box-shadow: 0 calc(var(--u, 1px) * 2) calc(var(--u, 1px) * 12) rgba(40, 30, 60, 0.07);
+}
+html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab)::-webkit-scrollbar { display: none; }
+
+html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: calc(var(--u, 1px) * 5);
+  height: auto; min-height: 0; padding: calc(var(--u, 1px) * 8) calc(var(--u, 1px) * 14);
+  border: 0; border-radius: 999px; background: none; box-shadow: none;
+  color: var(--navy, #12172b); font: inherit; font-size: calc(var(--u, 1px) * 12.5); font-weight: 500; line-height: 1.2;
+  white-space: nowrap; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button:hover:not(.aktif) {
+  background: #f6f5fa; color: var(--navy, #12172b);
+}
+html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button.aktif {
+  background: var(--oranye, #f26d1d); color: #fff; font-weight: 600; box-shadow: none;
+}
+html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button::after { display: none; }
+
+/* Jumlah di dalam tab: teks biasa dalam kurung, bukan lencana. */
+html:root body :is(.produk .produk__tab, .fv__tab, .pa .bt__topik, .pm__tab, .rating .rating__menu-saring) button em,
+html:root body .nt .nt__tab button span,
+html:root body .lonceng__tab button i {
+  min-width: 0; padding: 0; border-radius: 0; background: none; color: inherit;
+  font-size: inherit; font-style: normal; font-weight: inherit; line-height: inherit; opacity: 0.75;
+}
+html:root body :is(.produk .produk__tab, .fv__tab, .pa .bt__topik, .pm__tab, .rating .rating__menu-saring) button em::before,
+html:root body .nt .nt__tab button span::before,
+html:root body .lonceng__tab button i::before { content: "("; }
+html:root body :is(.produk .produk__tab, .fv__tab, .pa .bt__topik, .pm__tab, .rating .rating__menu-saring) button em::after,
+html:root body .nt .nt__tab button span::after,
+html:root body .lonceng__tab button i::after { content: ")"; }
+
+/* Ikon/foto kecil di dalam tab tetap rapi. */
+html:root body .rating .rating__filter button .ikon { width: calc(var(--u, 1px) * 12); height: calc(var(--u, 1px) * 12); }
+html:root body .rating .rating__filter button.aktif .ikon { color: #fff; }
+html:root body .rating .rating__menu-saring button { padding-left: calc(var(--u, 1px) * 8); }
+html:root body .rating .rating__menu-saring img { width: calc(var(--u, 1px) * 22); height: calc(var(--u, 1px) * 22); }
+html:root body .lonceng__tab { margin: 0 18px 10px; }
+
+/* Tema gelap */
+html:root[data-tema="gelap"] body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) { background: var(--putih); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3); }
+html:root[data-tema="gelap"] body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button { color: var(--navy); }
+html:root[data-tema="gelap"] body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button:hover:not(.aktif) { background: #1d1b25; }
+html:root[data-tema="gelap"] body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+  .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter, .lonceng__tab) button.aktif { background: var(--oranye); color: #fff; }
+
+@media (max-width: 900px) {
+  html:root body :is(.beranda .tab, .produk .produk__tab, .fv__tab, .pa .bt__topik, .nt .nt__tab,
+    .rating .rating__filter, .rating .rating__menu-saring, .pm__tab, .mb__filter) button { padding: 8px 12px; font-size: 13px; }
+}

@@ -1,0 +1,98 @@
+/* Halaman Kode OTP — memakai tata letak Halaman Masuk (HalamanMasuk.css) + HalamanLupaSandi.css */
+.otp-resmi { text-transform: uppercase; letter-spacing: 0.03em; }
+.otp-kiri { display: flex; flex-direction: column; }
+.otp-kiri .lupa__tag { align-self: flex-start; }
+.otp-foto { height: calc(var(--u) * 215); margin-bottom: calc(var(--u) * 22); }
+
+.otp-panduan { padding: calc(var(--u) * 20); border-radius: calc(var(--u) * 18); background: rgba(255, 237, 225, 0.94); }
+.otp-panduan h3 { display: flex; align-items: center; gap: calc(var(--u) * 8); margin-bottom: calc(var(--u) * 14); font-size: calc(var(--u) * 15); font-weight: 600; }
+.otp-panduan ol { list-style: none; display: flex; flex-direction: column; gap: calc(var(--u) * 12); }
+.otp-panduan li { display: flex; gap: calc(var(--u) * 12); }
+.otp-panduan li span { display: grid; place-items: center; width: calc(var(--u) * 24); height: calc(var(--u) * 24); border-radius: 50%; background: #ffe0cc; color: #c4561a; font-size: calc(var(--u) * 12); font-weight: 700; flex-shrink: 0; }
+.otp-panduan p { color: var(--teks); font-size: calc(var(--u) * 14); line-height: 1.45; }
+.otp-panduan b { color: var(--navy); }
+.otp-kaki { display: flex; justify-content: space-between; margin-top: auto; padding-top: calc(var(--u) * 26); color: rgba(60, 25, 5, 0.75); font-size: calc(var(--u) * 13); }
+.otp-kaki b { color: #8f3a07; font-weight: 600; }
+
+.otp-judul { display: flex; align-items: center; gap: calc(var(--u) * 18); margin-bottom: calc(var(--u) * 26); }
+.otp-judul__ikon { display: grid; place-items: center; width: calc(var(--u) * 62); height: calc(var(--u) * 62); border-radius: calc(var(--u) * 18); background: #ffe8da; color: #e8601c; flex-shrink: 0; }
+.lupa .otp-judul__ikon .ikon { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.otp-judul h1 { margin: 0 0 calc(var(--u) * 4); font-size: calc(var(--u) * 26); font-weight: 700; }
+.otp-judul p { color: var(--teks); font-size: calc(var(--u) * 16); }
+
+.otp-email { display: flex; align-items: center; gap: calc(var(--u) * 14); margin-bottom: calc(var(--u) * 30); padding: calc(var(--u) * 16) calc(var(--u) * 18); border-radius: calc(var(--u) * 18); background: #eef1fb; }
+.otp-email__ikon { display: grid; place-items: center; width: calc(var(--u) * 36); height: calc(var(--u) * 36); border-radius: 50%; background: #8f3a07; color: var(--putih); }
+.lupa .otp-email__ikon .ikon { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
+.otp-email > div { flex: 1; }
+.otp-email small { display: block; color: var(--teks); font-size: calc(var(--u) * 12); letter-spacing: 0.06em; text-transform: uppercase; }
+.otp-email b { font-size: calc(var(--u) * 17); }
+.otp-email button { display: flex; align-items: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 8) calc(var(--u) * 14); border: none; border-radius: 999px; background: var(--putih); color: #8f3a07; font: inherit; font-size: calc(var(--u) * 14); font-weight: 600; cursor: pointer; }
+.lupa .otp-email button .ikon { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+
+.otp-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: calc(var(--u) * 14); }
+.otp-label span { font-size: calc(var(--u) * 16); font-weight: 600; }
+.otp-label small { color: var(--teks); font-size: calc(var(--u) * 13); }
+.otp-kotak { display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(var(--u) * 12); }
+.otp-kotak input {
+  width: 100%; height: calc(var(--u) * 74); border: 2px solid transparent; border-radius: calc(var(--u) * 16);
+  background: #f3f4fa; color: var(--navy); text-align: center; font: inherit; font-size: calc(var(--u) * 32); font-weight: 700; outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.otp-kotak input::placeholder { color: #d6b8a8; }
+.otp-kotak input:focus { border-color: var(--oranye); background: var(--putih); }
+.otp-kotak input.terisi { background: #f7f8fd; }
+.otp-kotak input.galat { border-color: var(--merah); }
+.otp-kotak + .lupa__galat { margin-bottom: 0; }
+
+.otp-ulang { display: flex; justify-content: space-between; align-items: center; margin: calc(var(--u) * 24) 0; padding: calc(var(--u) * 12) calc(var(--u) * 16); border-radius: calc(var(--u) * 12); background: #eef1fb; font-size: calc(var(--u) * 15); color: var(--teks); }
+.otp-ulang span { display: flex; align-items: center; gap: calc(var(--u) * 8); }
+.lupa .otp-ulang .ikon { width: calc(var(--u) * 16); height: calc(var(--u) * 16); color: #c4561a; }
+.otp-ulang b { color: var(--navy); font-variant-numeric: tabular-nums; }
+.otp-ulang button { display: flex; align-items: center; gap: calc(var(--u) * 6); border: none; background: none; color: var(--oranye-gelap); font: inherit; font-weight: 600; cursor: pointer; }
+.otp-ulang button:disabled { color: #b9b5bf; cursor: not-allowed; }
+.lupa .otp-ulang button:disabled .ikon { color: #b9b5bf; }
+.otp-aman { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 26); color: var(--teks); font-size: calc(var(--u) * 14); }
+.lupa .otp-aman .ikon { width: calc(var(--u) * 16); height: calc(var(--u) * 16); color: #c4561a; }
+
+.otp-isian { margin-bottom: calc(var(--u) * 20); }
+.otp-mata { display: grid; place-items: center; border: none; background: none; color: var(--teks-pudar); cursor: pointer; }
+.otp-simpan { margin-top: calc(var(--u) * 10); }
+.lupa__tombol:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+.otp-kosong { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 120px; text-align: center; }
+.otp-kosong h1 { color: var(--navy); font-size: 26px; }
+.otp-kosong .masuk__tombol { width: auto; padding: 0 28px; text-decoration: none; }
+.lupa .otp-galat { margin-top: calc(var(--u) * 10); }
+.lupa .otp-tombol { width: 100%; }
+
+/* Email masuk tiruan */
+.otp-inbox {
+  position: fixed; top: 20px; right: 20px; z-index: 60; width: min(320px, calc(100vw - 32px));
+  padding: 16px; border-radius: 16px; background: var(--putih); color: var(--navy);
+  box-shadow: 0 18px 40px rgba(20, 20, 40, 0.18); border: 1px solid #ffe2c8;
+  animation: fadeUp 0.3s ease both; font-size: 14px;
+}
+.otp-inbox__kepala { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--teks); font-size: 13px; font-weight: 600; }
+.otp-inbox__kepala span { display: flex; align-items: center; gap: 6px; }
+.otp-inbox .ikon { width: 16px; height: 16px; }
+.otp-inbox__kepala button { display: grid; border: none; background: none; color: var(--teks-pudar); cursor: pointer; }
+.otp-inbox strong { display: block; margin: 6px 0; color: var(--oranye-gelap); font-size: 30px; letter-spacing: 0.25em; }
+.otp-inbox small { display: block; margin-bottom: 12px; color: var(--teks-pudar); font-size: 12px; }
+.otp-inbox__isi { width: 100%; height: 38px; border: none; border-radius: 999px; background: var(--oranye); color: var(--putih); font: inherit; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .otp-kotak { gap: 8px; }
+  .otp-kotak input { height: 56px; font-size: 24px; }
+  .otp-email { flex-wrap: wrap; }
+  .otp-ulang { flex-direction: column; gap: 8px; align-items: flex-start; }
+}
+
+/* Petunjuk cek folder Spam */
+.otp-spam {
+  display: flex; align-items: flex-start; gap: calc(var(--u) * 8);
+  margin: calc(var(--u) * -18) 0 calc(var(--u) * 26); padding: calc(var(--u) * 10) calc(var(--u) * 14);
+  border-left: 3px solid #f07a1a; border-radius: calc(var(--u) * 10); background: #fff4ea;
+  color: #4a4757; font-size: calc(var(--u) * 12.5); line-height: 1.5;
+}
+.otp-spam b { color: #8f3a07; }
+.lupa .otp-spam .ikon { width: calc(var(--u) * 16); height: calc(var(--u) * 16); flex-shrink: 0; margin-top: calc(var(--u) * 2); color: #e56f0e; }

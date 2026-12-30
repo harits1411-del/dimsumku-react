@@ -1,0 +1,18 @@
+/* Penanda mode presentasi (ukuran px tetap supaya sama di semua halaman) */
+.vh-penanda {
+  position: fixed; left: 16px; bottom: 16px; z-index: 900; display: flex; align-items: center; gap: 8px;
+  padding: 6px 6px 6px 12px; border-radius: 999px; background: #12172b; color: #fff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.vh-penanda__titik { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+.vh-penanda--tamu .vh-penanda__titik { background: #f59e0b; }
+.vh-penanda b { font-weight: 700; }
+.vh-penanda button, .vh-penanda a {
+  padding: 5px 10px; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff;
+  font: inherit; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.vh-penanda button:hover, .vh-penanda a:hover { background: rgba(255, 255, 255, 0.22); }
+.vh-penanda .vh-penanda__x { width: 26px; height: 26px; padding: 0; font-size: 16px; line-height: 1; }
+@media (max-width: 640px) {
+  .vh-penanda { right: 12px; left: 12px; bottom: 12px; flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+}
